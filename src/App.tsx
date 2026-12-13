@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { marked } from 'marked'
+import { countWords, renderMarkdown } from './lib/markdown'
 import { Download, Copy, Eye, Edit3, Columns, Moon } from 'lucide-react'
 
 const DEFAULT_CONTENT = `# Welcome to Markdown Editor
@@ -48,7 +48,7 @@ export default function App() {
 
   useEffect(() => { localStorage.setItem('md-content', content) }, [content])
 
-  const html = marked.parse(content) as string
+  const html = renderMarkdown(content)
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(content)
@@ -64,7 +64,7 @@ export default function App() {
     URL.revokeObjectURL(url)
   }, [content])
 
-  const wordCount = content.trim().split(/\s+/).filter(Boolean).length
+  const wordCount = countWords(content)
   const charCount = content.length
 
   return (
